@@ -61,6 +61,16 @@ The script will:
 2. Check if it's snowing
 3. If snow is detected, append a "Vibe Check" entry to `vibe_check.md`
 
+### Testing
+
+The sentinel supports a mock mode for testing without network access:
+
+```bash
+.venv/bin/python sentinel.py --mock
+```
+
+This simulates snow conditions at -2°C, triggering the full vibe-check logging flow.
+
 ## Manual Dev Container Selection
 
 If VS Code doesn't prompt you automatically, you can manually select a dev container:

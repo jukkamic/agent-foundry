@@ -6,6 +6,7 @@ Checks Helsinki weather and logs a "Vibe Check" when it's snowing.
 Uses the free wttr.in API - no API key required.
 """
 
+import argparse
 import requests
 from datetime import datetime
 from pathlib import Path
@@ -28,6 +29,31 @@ SNOW_CODES = {
 
 # Additional: check for snow-related weather descriptions
 SNOW_KEYWORDS = {"snow", "sleet", "blizzard", "ice pellets", "freezing"}
+
+# Mock data for testing
+MOCK_SNOWY_WEATHER = {
+    "current_condition": [{
+        "temp_C": "-2",
+        "FeelsLikeC": "-6",
+        "humidity": "88",
+        "windspeedKmph": "12",
+        "weatherCode": "326",
+        "weatherDesc": [{"value": "Light snow"}]
+    }]
+}
+
+
+def parse_args():
+    """Parse command line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Helsinki Snow Sentinel - Monitors weather and logs snow vibes"
+    )
+    parser.add_argument(
+        '--mock',
+        action='store_true',
+        help='Use mock weather data for testing (simulates snow at -2°C)'
+    )
+    return parser.parse_args()
 
 
 def get_weather():
@@ -117,17 +143,24 @@ A chronicle of snowy days in Helsinki. When the snow falls, we document the vibe
             f.write(header)
 
 
-def main():
-    """Main entry point for the sentinel."""
+def main(weather_fetcher=None):
+    """
+    Main entry point for the sentinel.
+
+    Args:
+        weather_fetcher: Optional callable returning weather data.
+                        If None, uses the real get_weather() function.
+    """
     print("🌨️  Helsinki Snow Sentinel activated...")
 
     try:
         # Initialize log file
         initialize_log()
 
-        # Fetch weather data (no API key needed!)
+        # Dependency injection: use provided fetcher or default to real API
+        fetch_weather = weather_fetcher or get_weather
         print("   Fetching Helsinki weather...")
-        weather = get_weather()
+        weather = fetch_weather()
 
         # Check for snow
         if is_snowing(weather):
@@ -145,4 +178,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    args = parse_args()
+
+    # Inject mock weather fetcher if --mock flag is set
+    weather_fetcher = lambda: MOCK_SNOWY_WEATHER if args.mock else None
+
+    main(weather_fetcher=weather_fetcher)

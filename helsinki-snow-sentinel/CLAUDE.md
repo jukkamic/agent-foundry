@@ -30,3 +30,13 @@ Vibe: [Cozy / Magical / Winter Wonderland / etc.]
 
 - `sentinel.py` - Main script that checks weather and logs vibes
 - `vibe_check.md` - Generated log of snow day vibe checks
+
+## Testing
+
+Run with mock data to test the snow detection and logging flow:
+
+```bash
+.venv/bin/python sentinel.py --mock
+```
+
+This bypasses the live API and injects simulated snow data at -2°C. 

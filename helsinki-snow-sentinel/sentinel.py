@@ -243,6 +243,6 @@ if __name__ == "__main__":
     args = parse_args()
 
     # Inject mock weather fetcher if --mock flag is set
-    weather_fetcher = lambda: MOCK_SNOWY_WEATHER if args.mock else None
+    weather_fetcher = (lambda: MOCK_SNOWY_WEATHER) if args.mock else None
 
     main(weather_fetcher=weather_fetcher)

@@ -7,5 +7,5 @@
       "extensions": ["ms-python.python"]
     }
   },
-  "postCreateCommand": "pip install requests"
+  "postCreateCommand": "pip install -r requirements.txt"
 }
